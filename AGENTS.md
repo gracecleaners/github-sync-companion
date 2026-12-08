@@ -31,5 +31,5 @@ use the editor.
 
 ## Project rules
 - Company facts (contacts, nav, WhatsApp number) live in src/lib/site.ts so they change in one place.
-- Website forms insert into the `inquiries` table (anon insert only, no public reads) via src/lib/inquiries.ts; a hidden honeypot field drops spam.
+- Website forms are validated and rate-limited by `src/lib/inquiries.functions.ts`, then stored in `inquiries` with no public reads; Gmail SMTP alerts use the sender and recipients in `src/lib/site.ts`, and a hidden honeypot drops spam.
 - Shared page pieces (PageHero, SectionHeading, CtaBand, pageHead) live in src/components/site/blocks.tsx; every page sets head() via pageHead.

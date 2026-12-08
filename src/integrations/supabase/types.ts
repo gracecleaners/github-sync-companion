@@ -60,12 +60,34 @@ export type Database = {
         }
         Relationships: []
       }
+      inquiry_rate_limits: {
+        Row: {
+          attempt_count: number
+          bucket: string
+          window_started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempt_count?: number
+          bucket: string
+          window_started_at?: string
+        }
+        Update: {
+          attempt_count?: number
+          bucket?: string
+          window_started_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      consume_inquiry_rate_limit: {
+        Args: { _bucket: string; _limit: number; _window_seconds: number }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

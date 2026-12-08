@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { inquirySchema, submitInquiry, type InquiryKind } from "@/lib/inquiries";
+import { useServerFn } from "@tanstack/react-start";
+import { inquirySchema, type InquiryKind } from "@/lib/inquiries";
+import { submitInquiry } from "@/lib/inquiries.functions";
 import { serviceOptions } from "@/lib/site";
 
 export type ExtraField = { name: string; label: string; type?: "text" | "number" };
@@ -25,6 +27,7 @@ export function InquiryForm({
   showService?: boolean;
   dateLabel?: string;
 }) {
+  const runInquiry = useServerFn(submitInquiry);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [serverError, setServerError] = useState("");
@@ -33,7 +36,6 @@ export function InquiryForm({
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
-    if (String(fd.get("website") ?? "")) { setStatus("done"); return; } // spam trap
     const str = (k: string) => String(fd.get(k) ?? "");
     const parsed = inquirySchema.safeParse({
       full_name: str("full_name"),
@@ -55,11 +57,15 @@ export function InquiryForm({
       return;
     }
     setErrors({});
+    setServerError("");
     setStatus("sending");
     const details: Record<string, string> = {};
     for (const f of extraFields) details[f.label] = str(f.name).slice(0, 300);
     try {
-      await submitInquiry(kind, parsed.data, details);
+      const result = await runInquiry({
+        data: { kind, values: parsed.data, details, website: str("website") },
+      });
+      if (!result.ok) throw new Error(result.error);
       setStatus("done");
       form.reset();
     } catch (err) {

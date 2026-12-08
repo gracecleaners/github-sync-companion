@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { supabase } from "@/integrations/supabase/client";
 
 export const inquirySchema = z.object({
   full_name: z.string().trim().min(1, "Please enter your full name").max(120),
@@ -12,24 +11,20 @@ export const inquirySchema = z.object({
   consent: z.literal(true, { message: "Please agree so we can respond to you" }),
 });
 
-export type InquiryKind = "general" | "program" | "event" | "consultation";
+export const inquiryKindSchema = z.enum(["general", "program", "event", "consultation"]);
+export type InquiryKind = z.infer<typeof inquiryKindSchema>;
+export type InquiryValues = z.infer<typeof inquirySchema>;
 
-export async function submitInquiry(
-  kind: InquiryKind,
-  values: z.infer<typeof inquirySchema>,
-  details: Record<string, string> = {},
-) {
-  const { error } = await supabase.from("inquiries").insert({
-    kind,
-    full_name: values.full_name,
-    organization: values.organization || null,
-    email: values.email,
-    phone: values.phone || null,
-    service: values.service || null,
-    preferred_date: values.preferred_date || null,
-    message: values.message,
-    consent: values.consent,
-    details,
-  });
-  if (error) throw new Error("We couldn't send your inquiry. Please try again or contact us directly.");
-}
+export const inquiryDetailsSchema = z.record(z.string().max(100), z.string().max(300)).refine(
+  (details) => Object.keys(details).length <= 12,
+  "Too many additional fields",
+);
+
+export const inquirySubmissionSchema = z.object({
+  kind: inquiryKindSchema,
+  values: inquirySchema,
+  details: inquiryDetailsSchema,
+  website: z.string().max(200).optional(),
+});
+
+export type InquirySubmission = z.infer<typeof inquirySubmissionSchema>;

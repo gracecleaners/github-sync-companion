@@ -12,6 +12,10 @@ export const contacts = [
   { name: "Patricia Ajulong", role: "Partner & Co-Director", phone: "+256 778 911 597", email: "patajulong@gmail.com" },
 ] as const;
 
+// Gmail SMTP sender chosen by the project owner. Its app password stays in project secrets.
+export const SMTP_SENDER_EMAIL = "okumuoscar1712@gmail.com";
+export const INQUIRY_NOTIFICATION_RECIPIENTS = contacts.map((contact) => contact.email);
+
 export const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
