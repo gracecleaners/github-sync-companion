@@ -1,3 +1,4 @@
+import mentoring from "@/assets/mentoring.jpg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero, SectionHeading, pageHead } from "@/components/site/blocks";
@@ -17,7 +18,7 @@ function Contact() {
   const { service } = Route.useSearch();
   return (
     <>
-      <PageHero eyebrow="Contact & Bookings" title="Let's Build What's Next." intro="Looking for coaching, leadership training, team building or a customized development experience? Tell us about your goals and the people you want to develop. We would love to explore how WinALL Life can serve you." />
+      <PageHero image={mentoring.url} eyebrow="Contact & Bookings" title="Let's Build What's Next." intro="Looking for coaching, leadership training, team building or a customized development experience? Tell us about your goals and the people you want to develop. We would love to explore how WinALL Life can serve you." />
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.6fr]">
         <div className="space-y-8">
           <SectionHeading title="Get in Touch" />

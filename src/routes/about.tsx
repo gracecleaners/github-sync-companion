@@ -1,3 +1,6 @@
+import youth from "@/assets/youth.jpg.asset.json";
+import church from "@/assets/church.jpg.asset.json";
+import school from "@/assets/school.jpg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { Award, Eye, Gem, HandHeart, Shield, Target, TrendingUp, Users2 } from "lucide-react";
 import approach from "@/assets/approach.jpg.asset.json";
@@ -52,6 +55,14 @@ function About() {
           <p className="mt-4 text-2xl font-bold text-accent">Discover → Develop → Deploy → Multiply</p>
           <p className="mt-5 text-lg text-primary-foreground/80">Our facilitation approach is to listen, equip, activate and grow—combining reflection, conversation, practical tools and application.</p>
         </div>
+      </section>
+      <section className="grid grid-cols-1 sm:grid-cols-3">
+        {[{ src: youth.url, label: "Youth & communities" }, { src: school.url, label: "Schools & institutions" }, { src: church.url, label: "Faith-based organizations" }].map((p) => (
+          <figure key={p.label} className="relative">
+            <img src={p.src} alt={p.label} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <figcaption className="absolute bottom-0 left-0 bg-navy-deep/85 px-4 py-2 text-sm font-bold text-accent">{p.label}</figcaption>
+          </figure>
+        ))}
       </section>
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2">
         <div>

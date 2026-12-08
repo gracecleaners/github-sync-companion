@@ -5,6 +5,12 @@ import approach from "@/assets/approach.jpg.asset.json";
 import growth from "@/assets/growth.jpg.asset.json";
 import leadership from "@/assets/leadership.jpg.asset.json";
 import team from "@/assets/team.jpg.asset.json";
+import workshop from "@/assets/workshop.jpg.asset.json";
+import mentoring from "@/assets/mentoring.jpg.asset.json";
+import youth from "@/assets/youth.jpg.asset.json";
+import church from "@/assets/church.jpg.asset.json";
+import school from "@/assets/school.jpg.asset.json";
+import retreat from "@/assets/retreat.jpg.asset.json";
 import { CtaBand, GoldButton, OutlineButton, SectionHeading, pageHead } from "@/components/site/blocks";
 import { TAGLINE } from "@/lib/site";
 
@@ -20,12 +26,18 @@ const solutions = [
   { icon: Presentation, title: "Training & Organizational Development", text: "Practical learning and facilitated conversations that improve people and team effectiveness." },
 ];
 const audiences = [
-  { icon: User, label: "Individuals & Professionals" },
-  { icon: Building2, label: "Businesses & Organizations" },
-  { icon: HeartHandshake, label: "NGOs & Nonprofits" },
-  { icon: GraduationCap, label: "Schools & Institutions" },
-  { icon: Church, label: "Churches & Faith-Based Organizations" },
-  { icon: Briefcase, label: "Youth & Community Groups" },
+  { icon: User, label: "Individuals & Professionals", img: mentoring.url, text: "Clarity on purpose, strengths and next steps." },
+  { icon: Building2, label: "Businesses & Organizations", img: workshop.url, text: "Stronger leaders, teams and workplace culture." },
+  { icon: HeartHandshake, label: "NGOs & Nonprofits", img: retreat.url, text: "Teams aligned around mission and shared purpose." },
+  { icon: GraduationCap, label: "Schools & Institutions", img: school.url, text: "Staff development and student leadership." },
+  { icon: Church, label: "Churches & Faith-Based Organizations", img: church.url, text: "Servant leadership for ministry teams." },
+  { icon: Briefcase, label: "Youth & Community Groups", img: youth.url, text: "Equipping the next generation to lead." },
+];
+const facilitation = [
+  { name: "Listen", text: "We start by understanding your people, context and goals." },
+  { name: "Equip", text: "Practical tools, reflection and conversation that fit your setting." },
+  { name: "Activate", text: "Learning is turned into concrete action in everyday life and work." },
+  { name: "Grow", text: "People keep developing—and help others grow too." },
 ];
 export const stages = [
   { icon: Compass, name: "Discover", text: "Discover strengths and purpose." },
@@ -79,17 +91,42 @@ function Index() {
         </div>
       </section>
 
-      <section className="bg-muted py-16">
+      <section className="bg-muted py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading center title="Who We Serve" />
-          <ul className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+          <SectionHeading center title="Who We Serve" intro="We work with people and organizations across Uganda who want to grow with purpose." />
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {audiences.map((a) => (
-              <li key={a.label} className="flex flex-col items-center gap-3 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-card shadow-card"><a.icon className="h-7 w-7 text-accent" /></span>
-                <span className="text-sm font-semibold text-primary">{a.label}</span>
+              <li key={a.label} className="group relative overflow-hidden rounded-2xl shadow-card">
+                <img src={a.img} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-linear-to-t from-navy-deep via-navy-deep/40 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent"><a.icon className="h-5 w-5 text-accent-foreground" /></span>
+                  <h3 className="mt-3 text-xl font-extrabold text-primary-foreground">{a.label}</h3>
+                  <p className="mt-1 text-sm text-primary-foreground/85">{a.text}</p>
+                </div>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2">
+        <div className="grid grid-cols-2 gap-4">
+          <img src={workshop.url} alt="Facilitator leading an interactive workshop" loading="lazy" className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover shadow-card" />
+          <img src={mentoring.url} alt="One-to-one mentoring conversation" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-card" />
+          <img src={retreat.url} alt="Colleagues working together on a team exercise" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-card" />
+        </div>
+        <div>
+          <SectionHeading title="Learning That Turns Into Action" intro="Our sessions are not lectures. We combine reflection, conversation, practical tools and application so that people leave knowing exactly what to do next." />
+          <ol className="mt-8 space-y-5">
+            {facilitation.map((f, i) => (
+              <li key={f.name} className="flex gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-extrabold text-accent">{i + 1}</span>
+                <div><h3 className="font-bold">{f.name}</h3><p className="text-muted-foreground">{f.text}</p></div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8"><GoldButton to="/about">About Our Approach</GoldButton></div>
         </div>
       </section>
 

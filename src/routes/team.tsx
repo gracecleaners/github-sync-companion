@@ -1,3 +1,4 @@
+import workshop from "@/assets/workshop.jpg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { UserRound } from "lucide-react";
 import { CtaBand, GoldButton, OutlineButton, PageHero, PendingNote, SectionHeading, pageHead } from "@/components/site/blocks";
@@ -15,7 +16,7 @@ const people = [
 function Team() {
   return (
     <>
-      <PageHero eyebrow="Our Team" title="People Committed to Developing People." intro="WinALL Life brings together a commitment to people development, servant leadership, creative communication and practical organizational learning." />
+      <PageHero image={workshop.url} eyebrow="Our Team" title="People Committed to Developing People." intro="WinALL Life brings together a commitment to people development, servant leadership, creative communication and practical organizational learning." />
       <section className="mx-auto grid max-w-6xl gap-8 px-4 py-20 sm:px-6 md:grid-cols-2">
         {people.map((p) => (
           <article key={p.name} className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
