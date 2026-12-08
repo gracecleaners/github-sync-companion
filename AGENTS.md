@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Company facts (contacts, nav, WhatsApp number) live in src/lib/site.ts so they change in one place.
+- Website forms insert into the `inquiries` table (anon insert only, no public reads) via src/lib/inquiries.ts; a hidden honeypot field drops spam.
+- Shared page pieces (PageHero, SectionHeading, CtaBand, pageHead) live in src/components/site/blocks.tsx; every page sets head() via pageHead.
