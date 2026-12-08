@@ -5,9 +5,9 @@ import type { ReactNode } from "react";
 export function PageHero({ eyebrow, title, intro, image, children }: { eyebrow: string; title: string; intro: string; image?: string; children?: ReactNode }) {
   return (
     <section className="relative overflow-hidden bg-primary text-primary-foreground">
-      {image && <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" fetchPriority="high" />}
-      <div className="absolute inset-0 bg-linear-to-r from-navy-deep via-primary/90 to-primary/50" />
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-24">
+      {image && <img src={image} alt="" className="absolute inset-0 hidden h-full w-full object-cover opacity-25 lg:block" fetchPriority="high" />}
+      <div className="absolute inset-0 hidden bg-linear-to-r from-navy-deep via-primary/90 to-primary/50 lg:block" />
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1 text-sm text-primary-foreground/70">
           <Link to="/" className="hover:text-accent">Home</Link>
           <ChevronRight className="h-4 w-4" />
@@ -17,6 +17,8 @@ export function PageHero({ eyebrow, title, intro, image, children }: { eyebrow: 
         <p className="mt-5 max-w-2xl text-lg text-primary-foreground/85">{intro}</p>
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </div>
+      {/* On small screens the photo sits below the text at full strength instead of fading behind it. */}
+      {image && <img src={image} alt="" className="relative aspect-[16/9] w-full object-cover lg:hidden" fetchPriority="high" />}
     </section>
   );
 }
