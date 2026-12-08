@@ -67,7 +67,7 @@ function Index() {
               <OutlineButton to="/contact" light>Request a Consultation</OutlineButton>
             </div>
           </div>
-          <div className="relative h-72 lg:h-full lg:min-h-[600px]">
+          <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[600px]">
             <img src={hero} alt="Facilitator leading an engaged leadership workshop" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 hidden bg-linear-to-r from-primary to-transparent lg:block lg:w-1/3" />
           </div>
@@ -131,8 +131,8 @@ function Index() {
       </section>
 
       <section className="relative overflow-hidden bg-primary">
-        <img src={approach} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-30" />
-        <div className="absolute inset-0 bg-linear-to-r from-primary/40 to-navy-deep" />
+        <img src={approach} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-50 lg:opacity-30" />
+        <div className="absolute inset-0 bg-linear-to-b from-primary/30 to-navy-deep/80 lg:bg-linear-to-r lg:from-primary/40 lg:to-navy-deep" />
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6">
           <h2 className="gold-rule text-3xl font-extrabold text-primary-foreground sm:text-4xl">Our Approach</h2>
           <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
