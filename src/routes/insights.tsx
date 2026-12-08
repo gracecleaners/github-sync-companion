@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen } from "lucide-react";
-import growth from "@/assets/growth.jpg.asset.json";
+import growth from "@/assets/growth.png";
 import { CtaBand, PageHero, SectionHeading, pageHead } from "@/components/site/blocks";
 
 export const Route = createFileRoute("/insights")({
@@ -20,7 +20,7 @@ const upcoming = [
 function Insights() {
   return (
     <>
-      <PageHero eyebrow="Insights & Resources" title="Ideas for Growth. Tools for Impact." image={growth.url} intro="Growth continues beyond a coaching conversation or workshop. Our Insights & Resources page will share practical reflections and learning tools to support personal development, leadership and stronger teams." />
+      <PageHero eyebrow="Insights & Resources" title="Ideas for Growth. Tools for Impact." image={growth} intro="Growth continues beyond a coaching conversation or workshop. Our Insights & Resources page will share practical reflections and learning tools to support personal development, leadership and stronger teams." />
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <h2 className="sr-only">Categories</h2>
         <ul className="flex flex-wrap justify-center gap-3">

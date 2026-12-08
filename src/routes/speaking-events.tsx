@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarDays, Check, Mic, Presentation, School, Sparkles, Tent, Users } from "lucide-react";
-import speaking from "@/assets/speaking.jpg.asset.json";
+import speaking from "@/assets/speaking.png";
 import { PageHero, SectionHeading, pageHead } from "@/components/site/blocks";
 import { InquiryForm } from "@/components/site/InquiryForm";
 
@@ -20,7 +20,7 @@ const upcomingEvents: { title: string; date: string; location: string }[] = [];
 function Speaking() {
   return (
     <>
-      <PageHero eyebrow="Speaking & Events" title="Conversations That Inspire Action." image={speaking.url} intro="WinALL Life supports gatherings where leaders, professionals, educators, young people and teams want to reflect, learn and take meaningful next steps. Our approach combines relevant storytelling, practical principles and audience engagement." />
+      <PageHero eyebrow="Speaking & Events" title="Conversations That Inspire Action." image={speaking} intro="WinALL Life supports gatherings where leaders, professionals, educators, young people and teams want to reflect, learn and take meaningful next steps. Our approach combines relevant storytelling, practical principles and audience engagement." />
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
         <div>
           <SectionHeading title="Speaking Topics" />
@@ -28,7 +28,7 @@ function Speaking() {
             {topics.map((t) => <li key={t} className="flex gap-3 text-lg font-semibold text-primary"><Check className="mt-1 h-5 w-5 shrink-0 text-accent" />{t}</li>)}
           </ul>
         </div>
-        <img src={speaking.url} alt="Microphone in front of a conference audience" loading="lazy" className="rounded-2xl shadow-card" />
+        <img src={speaking} alt="Microphone in front of a conference audience" loading="lazy" className="rounded-2xl shadow-card" />
       </section>
       <section className="bg-muted py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">

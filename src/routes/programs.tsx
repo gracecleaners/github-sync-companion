@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import growth from "@/assets/growth.jpg.asset.json";
-import leadership from "@/assets/leadership.jpg.asset.json";
-import team from "@/assets/team.jpg.asset.json";
-import hero from "@/assets/hero.jpg.asset.json";
-import coaching from "@/assets/coaching.jpg.asset.json";
-import approach from "@/assets/approach.jpg.asset.json";
-import speaking from "@/assets/speaking.jpg.asset.json";
+import growth from "@/assets/growth.png";
+import leadership from "@/assets/leadership.png";
+import team from "@/assets/team.png";
+import hero from "@/assets/hero.png";
+import coaching from "@/assets/coaching.png";
+import approach from "@/assets/approach.png";
+import speaking from "@/assets/speaking.png";
 import { PageHero, SectionHeading, pageHead } from "@/components/site/blocks";
 import { InquiryForm } from "@/components/site/InquiryForm";
 
@@ -17,13 +17,13 @@ export const Route = createFileRoute("/programs")({
 
 const TBC = "Agreed with each client";
 const programs = [
-  { img: leadership.url, title: "Leadership Essentials", text: "Facilitated learning for emerging leaders and teams, covering values, responsibility, communication, service and influence.", audience: "Emerging leaders, managers and teams", outcomes: "Stronger values-based leadership, responsibility and influence", format: "Facilitated workshop or training series" },
-  { img: team.url, title: "Transformational Team Building", text: "Interactive activities and guided reflection to strengthen relationships, trust, teamwork and shared purpose.", audience: "Staff teams, leadership teams and ministry teams", outcomes: "Greater trust, teamwork and shared purpose", format: "Interactive team experience or retreat" },
-  { img: growth.url, title: "Personal Purpose & Growth", text: "Coaching or workshops on self-awareness, strengths, vision, goals, personal discipline and practical next steps.", audience: "Individuals and professionals", outcomes: "Clear vision, goals and practical next steps", format: "One-to-one coaching or group workshop" },
-  { img: hero.url, title: "Workplace Communication & Collaboration", text: "Training to strengthen communication, interpersonal effectiveness and cooperation across teams.", audience: "Organizations and departments", outcomes: "Better communication and cooperation across teams", format: "Corporate training workshop" },
-  { img: coaching.url, title: "Educators & School Leadership", text: "Development sessions for teachers and school leadership teams exploring servant leadership, effective teaching, teamwork and personal excellence.", audience: "Teachers and school leadership teams", outcomes: "Servant leadership, teaching effectiveness and teamwork", format: "Staff development sessions" },
-  { img: approach.url, title: "Youth Leadership & Mentorship", text: "Purpose, identity, choices, responsibility, teamwork and service for young people and emerging change-makers.", audience: "Young people and emerging change-makers", outcomes: "Purpose, character and practical leadership", format: "Mentorship sessions, camps or workshops" },
-  { img: speaking.url, title: "Custom Retreats & Training", text: "We can tailor an engagement to a team's objectives, participants, setting and available time.", audience: "Any team or organization", outcomes: "Designed around your objectives", format: "Tailored retreat or training" },
+  { img: leadership, title: "Leadership Essentials", text: "Facilitated learning for emerging leaders and teams, covering values, responsibility, communication, service and influence.", audience: "Emerging leaders, managers and teams", outcomes: "Stronger values-based leadership, responsibility and influence", format: "Facilitated workshop or training series" },
+  { img: team, title: "Transformational Team Building", text: "Interactive activities and guided reflection to strengthen relationships, trust, teamwork and shared purpose.", audience: "Staff teams, leadership teams and ministry teams", outcomes: "Greater trust, teamwork and shared purpose", format: "Interactive team experience or retreat" },
+  { img: growth, title: "Personal Purpose & Growth", text: "Coaching or workshops on self-awareness, strengths, vision, goals, personal discipline and practical next steps.", audience: "Individuals and professionals", outcomes: "Clear vision, goals and practical next steps", format: "One-to-one coaching or group workshop" },
+  { img: hero, title: "Workplace Communication & Collaboration", text: "Training to strengthen communication, interpersonal effectiveness and cooperation across teams.", audience: "Organizations and departments", outcomes: "Better communication and cooperation across teams", format: "Corporate training workshop" },
+  { img: coaching, title: "Educators & School Leadership", text: "Development sessions for teachers and school leadership teams exploring servant leadership, effective teaching, teamwork and personal excellence.", audience: "Teachers and school leadership teams", outcomes: "Servant leadership, teaching effectiveness and teamwork", format: "Staff development sessions" },
+  { img: approach, title: "Youth Leadership & Mentorship", text: "Purpose, identity, choices, responsibility, teamwork and service for young people and emerging change-makers.", audience: "Young people and emerging change-makers", outcomes: "Purpose, character and practical leadership", format: "Mentorship sessions, camps or workshops" },
+  { img: speaking, title: "Custom Retreats & Training", text: "We can tailor an engagement to a team's objectives, participants, setting and available time.", audience: "Any team or organization", outcomes: "Designed around your objectives", format: "Tailored retreat or training" },
 ];
 
 function Programs() {
@@ -34,7 +34,7 @@ function Programs() {
   }
   return (
     <>
-      <PageHero eyebrow="Programs & Workshops" title="Experiences Designed for Growth." image={hero.url} intro="Our workshops and programs translate meaningful ideas into practical action. We work with clients to clarify their audience, goals and desired outcomes before designing an appropriate experience." />
+      <PageHero eyebrow="Programs & Workshops" title="Experiences Designed for Growth." image={hero} intro="Our workshops and programs translate meaningful ideas into practical action. We work with clients to clarify their audience, goals and desired outcomes before designing an appropriate experience." />
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <p className="mb-10 text-center text-sm text-muted-foreground">These are offerings we design and customize with you — dates and pricing are agreed for each engagement.</p>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">

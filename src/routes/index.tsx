@@ -1,16 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Briefcase, Building2, Church, GraduationCap, HeartHandshake, Quote, Sprout, User, Users, UsersRound, Presentation, Compass, Rocket, Repeat } from "lucide-react";
-import hero from "@/assets/hero.jpg.asset.json";
-import approach from "@/assets/approach.jpg.asset.json";
-import growth from "@/assets/growth.jpg.asset.json";
-import leadership from "@/assets/leadership.jpg.asset.json";
-import team from "@/assets/team.jpg.asset.json";
-import workshop from "@/assets/workshop.jpg.asset.json";
-import mentoring from "@/assets/mentoring.jpg.asset.json";
-import youth from "@/assets/youth.jpg.asset.json";
-import church from "@/assets/church.jpg.asset.json";
-import school from "@/assets/school.jpg.asset.json";
-import retreat from "@/assets/retreat.jpg.asset.json";
+import hero from "@/assets/hero.png";
+import approach from "@/assets/approach.png";
+import growth from "@/assets/growth.png";
+import leadership from "@/assets/leadership.png";
+import team from "@/assets/team.png";
+import workshop from "@/assets/workshop.png";
+import mentoring from "@/assets/mentoring.png";
+import youth from "@/assets/youth.png";
+import church from "@/assets/church.png";
+import school from "@/assets/school.png";
+import retreat from "@/assets/retreat.png";
 import { CtaBand, GoldButton, OutlineButton, SectionHeading, pageHead } from "@/components/site/blocks";
 import { TAGLINE } from "@/lib/site";
 
@@ -26,12 +26,12 @@ const solutions = [
   { icon: Presentation, title: "Training & Organizational Development", text: "Practical learning and facilitated conversations that improve people and team effectiveness." },
 ];
 const audiences = [
-  { icon: User, label: "Individuals & Professionals", img: mentoring.url, text: "Clarity on purpose, strengths and next steps." },
-  { icon: Building2, label: "Businesses & Organizations", img: workshop.url, text: "Stronger leaders, teams and workplace culture." },
-  { icon: HeartHandshake, label: "NGOs & Nonprofits", img: retreat.url, text: "Teams aligned around mission and shared purpose." },
-  { icon: GraduationCap, label: "Schools & Institutions", img: school.url, text: "Staff development and student leadership." },
-  { icon: Church, label: "Churches & Faith-Based Organizations", img: church.url, text: "Servant leadership for ministry teams." },
-  { icon: Briefcase, label: "Youth & Community Groups", img: youth.url, text: "Equipping the next generation to lead." },
+  { icon: User, label: "Individuals & Professionals", img: mentoring, text: "Clarity on purpose, strengths and next steps." },
+  { icon: Building2, label: "Businesses & Organizations", img: workshop, text: "Stronger leaders, teams and workplace culture." },
+  { icon: HeartHandshake, label: "NGOs & Nonprofits", img: retreat, text: "Teams aligned around mission and shared purpose." },
+  { icon: GraduationCap, label: "Schools & Institutions", img: school, text: "Staff development and student leadership." },
+  { icon: Church, label: "Churches & Faith-Based Organizations", img: church, text: "Servant leadership for ministry teams." },
+  { icon: Briefcase, label: "Youth & Community Groups", img: youth, text: "Equipping the next generation to lead." },
 ];
 const facilitation = [
   { name: "Listen", text: "We start by understanding your people, context and goals." },
@@ -46,9 +46,9 @@ export const stages = [
   { icon: Repeat, name: "Multiply", text: "Multiply impact by helping others grow." },
 ];
 const featured = [
-  { img: growth.url, alt: "Young seedling growing in soil", title: "Personal Growth Workshops", text: "Self-awareness, strengths, vision, goals and practical next steps." },
-  { img: leadership.url, alt: "Gold chess king standing on a board", title: "Leadership Development Programs", text: "Values, responsibility, communication, service and influence for emerging leaders." },
-  { img: team.url, alt: "Team members joining hands in a circle", title: "Team-Building Experiences", text: "Interactive activities and guided reflection that build trust and shared purpose." },
+  { img: growth, alt: "Young seedling growing in soil", title: "Personal Growth Workshops", text: "Self-awareness, strengths, vision, goals and practical next steps." },
+  { img: leadership, alt: "Gold chess king standing on a board", title: "Leadership Development Programs", text: "Values, responsibility, communication, service and influence for emerging leaders." },
+  { img: team, alt: "Team members joining hands in a circle", title: "Team-Building Experiences", text: "Interactive activities and guided reflection that build trust and shared purpose." },
 ];
 
 function Index() {
@@ -68,7 +68,7 @@ function Index() {
             </div>
           </div>
           <div className="relative h-72 lg:h-full lg:min-h-[600px]">
-            <img src={hero.url} alt="Facilitator leading an engaged leadership workshop" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={hero} alt="Facilitator leading an engaged leadership workshop" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 hidden bg-linear-to-r from-primary to-transparent lg:block lg:w-1/3" />
           </div>
         </div>
@@ -112,9 +112,9 @@ function Index() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2">
         <div className="grid grid-cols-2 gap-4">
-          <img src={workshop.url} alt="Facilitator leading an interactive workshop" loading="lazy" className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover shadow-card" />
-          <img src={mentoring.url} alt="One-to-one mentoring conversation" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-card" />
-          <img src={retreat.url} alt="Colleagues working together on a team exercise" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-card" />
+          <img src={workshop} alt="Facilitator leading an interactive workshop" loading="lazy" className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover shadow-card" />
+          <img src={mentoring} alt="One-to-one mentoring conversation" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-card" />
+          <img src={retreat} alt="Colleagues working together on a team exercise" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-card" />
         </div>
         <div>
           <SectionHeading title="Learning That Turns Into Action" intro="Our sessions are not lectures. We combine reflection, conversation, practical tools and application so that people leave knowing exactly what to do next." />
@@ -131,7 +131,7 @@ function Index() {
       </section>
 
       <section className="relative overflow-hidden bg-primary">
-        <img src={approach.url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-30" />
+        <img src={approach} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-linear-to-r from-primary/40 to-navy-deep" />
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6">
           <h2 className="gold-rule text-3xl font-extrabold text-primary-foreground sm:text-4xl">Our Approach</h2>

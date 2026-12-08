@@ -1,4 +1,4 @@
-import retreat from "@/assets/retreat.jpg.asset.json";
+import retreat from "@/assets/retreat.png";
 import { createFileRoute } from "@tanstack/react-router";
 import { Camera, Quote } from "lucide-react";
 import { CtaBand, GoldButton, PageHero, SectionHeading, pageHead } from "@/components/site/blocks";
@@ -18,7 +18,7 @@ const cases = [
 function Stories() {
   return (
     <>
-      <PageHero eyebrow="Success Stories" title="Real People. Real Connections. Lasting Impact." image={retreat.url} intro="Our experience includes opportunities to serve organizations seeking stronger relationships, purposeful leadership and practical capacity development." />
+      <PageHero eyebrow="Success Stories" title="Real People. Real Connections. Lasting Impact." image={retreat} intro="Our experience includes opportunities to serve organizations seeking stronger relationships, purposeful leadership and practical capacity development." />
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <SectionHeading title="Previous Engagements" />
         <div className="mt-10 grid gap-6 md:grid-cols-2">

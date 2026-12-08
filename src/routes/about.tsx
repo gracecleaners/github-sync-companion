@@ -1,10 +1,10 @@
-import youth from "@/assets/youth.jpg.asset.json";
-import church from "@/assets/church.jpg.asset.json";
-import school from "@/assets/school.jpg.asset.json";
+import youth from "@/assets/youth.png";
+import church from "@/assets/church.png";
+import school from "@/assets/school.png";
 import { createFileRoute } from "@tanstack/react-router";
 import { Award, Eye, Gem, HandHeart, Shield, Target, TrendingUp, Users2 } from "lucide-react";
-import approach from "@/assets/approach.jpg.asset.json";
-import coaching from "@/assets/coaching.jpg.asset.json";
+import approach from "@/assets/approach.png";
+import coaching from "@/assets/coaching.png";
 import { CtaBand, GoldButton, OutlineButton, PageHero, SectionHeading, pageHead } from "@/components/site/blocks";
 
 export const Route = createFileRoute("/about")({
@@ -24,9 +24,9 @@ const values = [
 function About() {
   return (
     <>
-      <PageHero eyebrow="About Us" title="Developing People. Multiplying Impact." image={approach.url} intro="WinALL Life – SMC Limited is a Kampala-based, purpose-driven company focused on personal growth, leadership development, team effectiveness and organizational learning. We believe meaningful transformation starts with people and expands through the influence they have on others." />
+      <PageHero eyebrow="About Us" title="Developing People. Multiplying Impact." image={approach} intro="WinALL Life – SMC Limited is a Kampala-based, purpose-driven company focused on personal growth, leadership development, team effectiveness and organizational learning. We believe meaningful transformation starts with people and expands through the influence they have on others." />
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
-        <img src={coaching.url} alt="A coaching conversation between two professionals" loading="lazy" className="rounded-2xl shadow-card" />
+        <img src={coaching} alt="A coaching conversation between two professionals" loading="lazy" className="rounded-2xl shadow-card" />
         <div>
           <SectionHeading title="Our Story" />
           <p className="mt-6 text-lg text-muted-foreground">WinALL Life grew from a conviction that people should not merely recognize their gifts but develop them and use them in ways that serve others. This belief brings together coaching, servant leadership, practical training, teamwork, creativity and investment in the next generation.</p>
@@ -57,7 +57,7 @@ function About() {
         </div>
       </section>
       <section className="grid grid-cols-1 sm:grid-cols-3">
-        {[{ src: youth.url, label: "Youth & communities" }, { src: school.url, label: "Schools & institutions" }, { src: church.url, label: "Faith-based organizations" }].map((p) => (
+        {[{ src: youth, label: "Youth & communities" }, { src: school, label: "Schools & institutions" }, { src: church, label: "Faith-based organizations" }].map((p) => (
           <figure key={p.label} className="relative">
             <img src={p.src} alt={p.label} loading="lazy" className="aspect-[4/3] w-full object-cover" />
             <figcaption className="absolute bottom-0 left-0 bg-navy-deep/85 px-4 py-2 text-sm font-bold text-accent">{p.label}</figcaption>
