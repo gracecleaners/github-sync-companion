@@ -34,6 +34,7 @@ export async function sendInquiryNotification(input: {
       subject,
       text,
     });
+    console.log(`[Inquiry] Gmail alert sent to ${INQUIRY_NOTIFICATION_RECIPIENTS.join(", ")}`);
     return true;
   } finally {
     transporter.close();
