@@ -15,9 +15,9 @@ const values = {
 };
 
 describe("Inquiry email alerts", () => {
-  it("uses Oscar's Gmail as sender and alerts Winston and Patricia", () => {
+  it("uses Oscar's Gmail as sender and alerts only Oscar's Gmail", () => {
     expect(SMTP_SENDER_EMAIL).toBe("okumuoscar1712@gmail.com");
-    expect(INQUIRY_NOTIFICATION_RECIPIENTS).toEqual(["saveafricasongs@gmail.com", "patajulong@gmail.com"]);
+    expect(INQUIRY_NOTIFICATION_RECIPIENTS).toEqual(["okumuoscar1712@gmail.com"]);
   });
 
   it.each(["general", "consultation", "program", "event"] as const)("builds an alert for %s submissions", (kind) => {

@@ -14,7 +14,8 @@ export const contacts = [
 
 // Gmail SMTP sender chosen by the project owner. Its app password stays in project secrets.
 export const SMTP_SENDER_EMAIL = "okumuoscar1712@gmail.com";
-export const INQUIRY_NOTIFICATION_RECIPIENTS = contacts.map((contact) => contact.email);
+// The owner asked for alerts to reach only their own Gmail inbox.
+export const INQUIRY_NOTIFICATION_RECIPIENTS = [SMTP_SENDER_EMAIL];
 
 export const nav = [
   { to: "/", label: "Home" },
