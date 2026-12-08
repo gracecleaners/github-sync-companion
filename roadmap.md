@@ -1,4 +1,3 @@
 # Roadmap
-- [ ] Admin area to manage articles, testimonials, gallery and events (waits on owner confirming who the admins are)
-- [ ] Email notification for new inquiries (needs an email sending domain)
+- [ ] Email new consultation, program and event requests to Winston and Patricia (blocked until an email sending domain is configured and verified)
 - [ ] Replace pending items: portraits, Patricia's bio, testimonials, gallery photos, social links, final privacy policy, official WhatsApp number
