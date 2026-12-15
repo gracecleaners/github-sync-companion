@@ -15,8 +15,8 @@ const people = [
     expertise: "Missionary · Leadership Coach · Speaker & Trainer · Singer-Songwriter · Community Development Practitioner",
     image: winston,
     imageAlt: "Winston Mukasa, Founder and Director of WinALL Life",
-    bio: [
-      "Winston is a Ugandan missionary and Maxwell Certified Leadership Coach, Speaker and Trainer with a passion for raising generational servant leaders and empowering communities.",
+    summary: "A Ugandan missionary and Maxwell Certified Leadership Coach, Speaker and Trainer, Winston is committed to raising generational servant leaders and empowering communities.",
+    details: [
       "He serves as a Local Missionary with Gospel Operation Africa (GOA), contributing to organizational operations, community development, children’s and youth empowerment, and cross-cultural missions. As Founder of WinALL Life, he sees the initiative as an expression of his calling and tentmaking ministry, bringing together leadership development, coaching, mentoring, training and strategic partnerships.",
       "Winston is also a singer and songwriter with three released albums. He uses music to inspire hope, engage diverse audiences and support initiatives that empower young people.",
     ],
@@ -31,8 +31,8 @@ const people = [
     expertise: "Human Resource Consultant · Organizational Development Practitioner · Career Development Mentor · Pastor",
     image: patricia,
     imageAlt: "Patricia Ajulong, Partner and Co-Director of WinALL Life",
-    bio: [
-      "Patricia is a Human Resource Consultant with expertise in employee relations, Ugandan labour legislation, career development, team building and organizational development. She is passionate about healthy, productive and legally compliant workplaces where individuals and organizations can thrive.",
+    summary: "Patricia is a Human Resource Consultant specializing in employee relations, Ugandan labour legislation, career development, team building and organizational development.",
+    details: [
       "As Partner and Co-Director of WinALL Life, she brings human resource expertise, people development, organizational effectiveness and faith-based leadership. Her work helps equip individuals, empower teams, develop institutional structures and build sustainable cultures rooted in integrity, excellence and service.",
       "Patricia also serves as a pastor at Christ Heart Ministries International, integrating biblical values into leadership, professional development and people management.",
     ],
@@ -55,24 +55,31 @@ function Team() {
         <div className="grid gap-8 lg:grid-cols-2">
           {people.map((person) => (
             <article key={person.name} className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
-              <img src={person.image} alt={person.imageAlt} loading="lazy" className="aspect-[3/4] w-full object-cover object-top sm:aspect-[4/3] lg:aspect-[3/4]" />
+              <img src={person.image} alt={person.imageAlt} loading="lazy" className="h-64 w-full object-cover object-top sm:h-72" />
               <div className="p-6 sm:p-8">
                 <h2 className="text-2xl font-extrabold sm:text-3xl">{person.name}</h2>
                 <p className="mt-1 font-bold text-accent-foreground">{person.role}</p>
                 <p className="mt-3 text-sm font-medium leading-relaxed text-muted-foreground">{person.expertise}</p>
-                <div className="mt-6 space-y-4 text-muted-foreground">
-                  {person.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                </div>
-                <div className="mt-7 rounded-xl bg-muted p-5">
-                  <h3 className="font-bold text-foreground">{person.distinctionTitle}</h3>
-                  {"qualifications" in person ? (
-                    <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-                      {person.qualifications.map((qualification) => <li key={qualification}>{qualification}</li>)}
-                    </ul>
-                  ) : <p className="mt-2 text-sm text-muted-foreground">{"distinction" in person ? person.distinction : ""}</p>}
-                  {"mission" in person && <p className="mt-3 text-sm font-medium text-foreground">{person.mission}</p>}
-                </div>
-                <p className="mt-5 text-sm font-bold text-primary">{person.closing}</p>
+                <p className="mt-5 leading-relaxed text-muted-foreground">{person.summary}</p>
+                <details className="group mt-5 border-t border-border pt-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-primary marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                    <span>Read full profile</span>
+                    <span aria-hidden="true" className="text-xl transition-transform group-open:rotate-180">⌄</span>
+                  </summary>
+                  <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
+                    {person.details.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    <div className="rounded-xl bg-muted p-5">
+                      <h3 className="font-bold text-foreground">{person.distinctionTitle}</h3>
+                      {"qualifications" in person ? (
+                        <ul className="mt-3 list-disc space-y-2 pl-5">
+                          {person.qualifications.map((qualification) => <li key={qualification}>{qualification}</li>)}
+                        </ul>
+                      ) : <p className="mt-2">{"distinction" in person ? person.distinction : ""}</p>}
+                      {"mission" in person && <p className="mt-3 font-medium text-foreground">{person.mission}</p>}
+                    </div>
+                    <p className="font-bold text-primary">{person.closing}</p>
+                  </div>
+                </details>
               </div>
             </article>
           ))}
