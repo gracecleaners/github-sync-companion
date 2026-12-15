@@ -8,8 +8,8 @@ export const whatsappLink = (text = "Hello WinALL Life, I'd like to learn more a
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 export const contacts = [
-  { name: "Winston Mukasa", role: "Founder & Director", phone: "+256 788 443 359", email: "saveafricasongs@gmail.com" },
-  { name: "Patricia Ajulong", role: "Partner & Co-Director", phone: "+256 778 911 597", email: "patajulong@gmail.com" },
+  { name: "Winston Mukasa", role: "Founder & Director", phone: "+256 788 443 359", email: "winstonmm@winalllife.com" },
+  { name: "Patricia Ajulong", role: "Partner & Co-Director", phone: "+256 778 911 597", email: "patricia@winalllife.com" },
 ] as const;
 
 // Gmail SMTP sender chosen by the project owner. Its app password stays in project secrets.

@@ -2,6 +2,7 @@ import winston from "@/assets/winston-mukasa.jpg";
 import patricia from "@/assets/patricia-ajulong.jpg";
 import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand, GoldButton, OutlineButton, PageHero, SectionHeading, pageHead } from "@/components/site/blocks";
+import { contacts } from "@/lib/site";
 
 export const Route = createFileRoute("/team")({
   head: () => pageHead("Our Team", "Meet WinALL Life directors Winston Mukasa and Patricia Ajulong, bringing leadership development, human resources, organizational development and community empowerment expertise in Kampala."),
@@ -53,36 +54,40 @@ function Team() {
       <PageHero eyebrow="Our Team" title="Meet Our Leadership Team." intro="At WinALL Life, we believe lasting transformation begins with intentionally investing in people. Our leadership brings together expertise in leadership development, human resource management, community empowerment, organizational development and faith-driven service." />
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="grid gap-8 lg:grid-cols-2">
-          {people.map((person) => (
-            <article key={person.name} className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
-              <img src={person.image} alt={person.imageAlt} loading="lazy" className="aspect-[3.5/4] w-full object-cover object-top" />
-              <div className="p-6 sm:p-8">
-                <h2 className="text-2xl font-extrabold sm:text-3xl">{person.name}</h2>
-                <p className="mt-1 font-bold text-accent-foreground">{person.role}</p>
-                <p className="mt-3 text-sm font-medium leading-relaxed text-muted-foreground">{person.expertise}</p>
-                <p className="mt-5 leading-relaxed text-muted-foreground">{person.summary}</p>
-                <details className="group mt-5 border-t border-border pt-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-primary marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                    <span>Read full profile</span>
-                    <span aria-hidden="true" className="text-xl transition-transform group-open:rotate-180">⌄</span>
-                  </summary>
-                  <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
-                    {person.details.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                    <div className="rounded-xl bg-muted p-5">
-                      <h3 className="font-bold text-foreground">{person.distinctionTitle}</h3>
-                      {"qualifications" in person ? (
-                        <ul className="mt-3 list-disc space-y-2 pl-5">
-                          {person.qualifications.map((qualification) => <li key={qualification}>{qualification}</li>)}
-                        </ul>
-                      ) : <p className="mt-2">{"distinction" in person ? person.distinction : ""}</p>}
-                      {"mission" in person && <p className="mt-3 font-medium text-foreground">{person.mission}</p>}
+          {people.map((person) => {
+            const contact = contacts.find((entry) => entry.name === person.name);
+            return (
+              <article key={person.name} className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+                <img src={person.image} alt={person.imageAlt} loading="lazy" className="aspect-[3.5/4] w-full object-cover object-top" />
+                <div className="p-6 sm:p-8">
+                  <h2 className="text-2xl font-extrabold sm:text-3xl">{person.name}</h2>
+                  <p className="mt-1 font-bold text-accent-foreground">{person.role}</p>
+                  {contact && <a href={`mailto:${contact.email}`} className="mt-2 inline-block text-sm font-semibold text-primary underline underline-offset-4">{contact.email}</a>}
+                  <p className="mt-3 text-sm font-medium leading-relaxed text-muted-foreground">{person.expertise}</p>
+                  <p className="mt-5 leading-relaxed text-muted-foreground">{person.summary}</p>
+                  <details className="group mt-5 border-t border-border pt-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-primary marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                      <span>Read full profile</span>
+                      <span aria-hidden="true" className="text-xl transition-transform group-open:rotate-180">⌄</span>
+                    </summary>
+                    <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
+                      {person.details.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                      <div className="rounded-xl bg-muted p-5">
+                        <h3 className="font-bold text-foreground">{person.distinctionTitle}</h3>
+                        {"qualifications" in person ? (
+                          <ul className="mt-3 list-disc space-y-2 pl-5">
+                            {person.qualifications.map((qualification) => <li key={qualification}>{qualification}</li>)}
+                          </ul>
+                        ) : <p className="mt-2">{"distinction" in person ? person.distinction : ""}</p>}
+                        {"mission" in person && <p className="mt-3 font-medium text-foreground">{person.mission}</p>}
+                      </div>
+                      <p className="font-bold text-primary">{person.closing}</p>
                     </div>
-                    <p className="font-bold text-primary">{person.closing}</p>
-                  </div>
-                </details>
-              </div>
-            </article>
-          ))}
+                  </details>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
       <section className="bg-muted py-16 sm:py-20">
