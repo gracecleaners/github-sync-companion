@@ -55,7 +55,7 @@ function Team() {
         <div className="grid gap-8 lg:grid-cols-2">
           {people.map((person) => (
             <article key={person.name} className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
-              <img src={person.image} alt={person.imageAlt} loading="lazy" className="aspect-[3/4] w-full object-cover object-top" />
+              <img src={person.image} alt={person.imageAlt} loading="lazy" className="aspect-[2.5/4] w-full object-cover object-top" />
               <div className="p-6 sm:p-8">
                 <h2 className="text-2xl font-extrabold sm:text-3xl">{person.name}</h2>
                 <p className="mt-1 font-bold text-accent-foreground">{person.role}</p>
